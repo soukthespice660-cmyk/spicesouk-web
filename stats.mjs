@@ -3,6 +3,7 @@ import { language } from './locale.mjs';
 
 const endpoint='https://spicesouk-stats.soukthespice660.workers.dev/';
 function send(event){
+  try{if(event!=='pageview'&&window['ga-disable-G-DWWVDJSC6E']===false&&typeof window.gtag==='function')window.gtag('event',event,{page_path:location.pathname,transport_type:'beacon'});}catch{/* GA4 es opcional. */}
   try{
     const ref=document.referrer?new URL(document.referrer).hostname:'';
     const body=JSON.stringify({e:event,p:location.pathname,l:language,r:ref&&ref!==location.hostname?ref:''});
@@ -13,6 +14,7 @@ function eventFor(link){
   const href=link.getAttribute('href')||'';
   if(link.id==='offers-channel-link')return 'ofertas_whatsapp';
   if(link.id==='reminder-channel-link')return 'ofertas_whatsapp_aviso';
+  if(link.dataset.event)return link.dataset.event;
   if(href.includes('instagram.com'))return 'instagram';
   if(href.includes('facebook.com'))return 'facebook';
   if(!href.includes('wa.me'))return null;
