@@ -593,3 +593,7 @@ footer.site-footer{width:100%!important;max-width:none!important;margin:48px 0 0
 .sw-bar strong{color:#E8CC8A;font-weight:600;white-space:nowrap}
 .sw-bar[hidden],.sw-lines[hidden],.sw-empty[hidden],.sw-in[hidden]{display:none}
 @media(max-width:760px){.sw-order{padding:20px 16px 18px}.sw-order-title{font-size:24px}.sw-line{grid-template-columns:1fr auto 58px;gap:8px}.sw-l-name{font-size:14px}.sw-l-sum{font-size:17px}.sw-step button{width:34px;height:34px}.sw-send{width:100%}.sw-bar{font-size:13px;padding:11px 14px;bottom:16px;margin-right:76px;margin-left:0}}
+
+/* Bloque «no tenemos sala» (SEO/GEO, 2026-12-05) */
+.local-cuisine .no-dine{font-size:17px;line-height:1.65;border-left:3px solid currentColor;padding-left:14px}
+[dir="rtl"] .local-cuisine .no-dine{border-left:0;border-right:3px solid currentColor;padding-left:0;padding-right:14px}
