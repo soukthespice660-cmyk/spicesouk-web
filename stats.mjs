@@ -1,8 +1,31 @@
 // Medición agregada sin cookies: envía solo evento, página, idioma y host del referrer. Sin IDs ni IP guardada.
 import { language } from './locale.mjs';
 
+// Visitas internas: abre la web con ?yo=1 para que este navegador no cuente (contador ni GA4); ?yo=0 lo vuelve a activar.
+const internalKey='spice-souk-interno';
+function readInternal(){
+  let on=false;
+  try{
+    const url=new URL(location.href);const yo=url.searchParams.get('yo');
+    if(yo==='1')localStorage.setItem(internalKey,'1');
+    if(yo==='0')localStorage.removeItem(internalKey);
+    on=localStorage.getItem(internalKey)==='1';
+    if(yo==='1'||yo==='0'){
+      url.searchParams.delete('yo');history.replaceState(null,'',url.pathname+url.search+url.hash);
+      const note=document.createElement('div');note.setAttribute('role','status');
+      note.textContent=yo==='1'?'Este navegador ya no cuenta en las estadísticas.':'Este navegador vuelve a contar en las estadísticas.';
+      note.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;background:#14232B;color:#F6F0E4;padding:12px 18px;border-radius:10px;font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100% - 32px);text-align:center';
+      const show=()=>{document.body.append(note);setTimeout(()=>note.remove(),5000);};
+      document.body?show():addEventListener('DOMContentLoaded',show);
+    }
+  }catch{/* Sin almacenamiento: se cuenta como siempre. */}
+  return on;
+}
+export const isInternal=readInternal();
+
 const endpoint='https://spicesouk-stats.soukthespice660.workers.dev/';
 function send(event){
+  if(isInternal)return;
   try{if(event!=='pageview'&&window['ga-disable-G-DWWVDJSC6E']===false&&typeof window.gtag==='function')window.gtag('event',event,{page_path:location.pathname,transport_type:'beacon'});}catch{/* GA4 es opcional. */}
   try{
     const ref=document.referrer?new URL(document.referrer).hostname:'';

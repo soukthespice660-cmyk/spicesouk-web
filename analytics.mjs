@@ -1,6 +1,6 @@
 import { language } from './locale.mjs';
 import { ANALYTICS_TEXT } from './analytics-i18n.mjs';
-import './stats.mjs';
+import { isInternal } from './stats.mjs';
 
 const id='G-DWWVDJSC6E';
 const key='spice-souk-analytics-consent-v1';
@@ -18,7 +18,7 @@ function savedChoice(){
   try{const saved=JSON.parse(localStorage.getItem(key));return saved&&Number.isFinite(saved.time)&&saved.time<=Date.now()&&Date.now()-saved.time<lifetime&&['granted','denied'].includes(saved.choice)?saved.choice:null;}catch{return null;}
 }
 function enableAnalytics(){
-  if(loaded)return;
+  if(loaded||isInternal)return;
   loaded=true;
   window[`ga-disable-${id}`]=false;
   window.gtag('consent','update',{analytics_storage:'granted'});
