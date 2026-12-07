@@ -463,3 +463,8 @@ body.tema-reel .food-grid[data-view=list] .card-photo.flota img{margin-top:0;max
 body.tema-reel .food-grid[data-view=list] .card-photo.flota::after{bottom:10px;height:12px}
 body.tema-reel .food-grid[data-view=list] .food-card.flota-card .card-content{border-top:0}
 @media(prefers-reduced-motion:reduce){body.tema-reel .card-photo.flota img,body.tema-reel .card-photo.flota::after{animation:none}}
+/* carta: tarjetas en arena en vez de crema (2026-12-07, elegido por él) */
+body.tema-reel .food-card,body.tema-reel .food-card .card-content{background:#EBD5B0!important}
+body.tema-reel .food-card .card-content>p:not(.card-category){color:#3E2E2A!important}
+body.tema-reel .food-card .card-category{color:#8E1B2E!important}
+body.tema-reel .card-photo.flota{background:radial-gradient(60% 55% at 50% 58%,#F6E6C8 0%,rgba(246,230,200,0) 70%)!important}
