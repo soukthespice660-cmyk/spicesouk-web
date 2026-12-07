@@ -1,11 +1,11 @@
-// Portada tipo reel: carrusel de mundos de color. Cambia solo cada 4,5 s, se para al pasar el ratón, al enfocar con
+// Portada tipo reel: carrusel de mundos de color. Cambia solo cada 3,3 s, se para al pasar el ratón, al enfocar con
 // teclado, con la pestaña oculta o con el botón de pausa; deslizar en móvil; sin movimiento automático si el sistema
 // pide «reducir movimiento». Las imágenes de cada diapositiva se cargan justo antes de verse.
 const root = document.querySelector('.rh');
 if (root) {
   const slides = [...root.querySelectorAll('.rh-slide')], dots = [...root.querySelectorAll('.rh-dots button')];
   const num = root.querySelector('[data-rh-num]'), pauseBtn = root.querySelector('[data-rh-pause]');
-  const rtl = document.documentElement.dir === 'rtl', n = slides.length, DELAY = 4500;
+  const rtl = document.documentElement.dir === 'rtl', n = slides.length, DELAY = 3300;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let cur = 0, timer = 0, userPaused = reduce.matches, hover = false, focus = false;
 
@@ -28,7 +28,9 @@ if (root) {
   function schedule() {
     clearTimeout(timer);
     root.classList.toggle('rh-paused', userPaused);
-    if (userPaused || hover || focus || document.hidden) return;
+    const hold = userPaused || hover || focus || document.hidden;
+    root.classList.toggle('rh-hold', hold); root.style.setProperty('--rh-delay', DELAY + 'ms');
+    if (hold) return;
     timer = setTimeout(() => go(cur + 1, 1), DELAY);
   }
   function setPaused(p) {

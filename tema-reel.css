@@ -381,3 +381,63 @@ body.tema-reel .how-section .step,body.tema-reel .how-section li,body.tema-reel 
 body.tema-reel .how-section :is(.step-number,strong.num,.num,b){color:#8E1B2E}
 /* oro suave en los toques finos */
 body.tema-reel .announcement{color:var(--rk-gold)!important}
+
+/* ---------- 2026-12-07: header más limpio y carrusel con más ritmo ---------- */
+/* anuncio en su propia franja fina; la barra del menú va debajo, sin montarse */
+body.tema-reel .announcement{position:relative;z-index:21;min-height:34px;display:flex;align-items:center;justify-content:center;padding:6px 16px!important;border-bottom:1px solid rgba(227,184,102,.22)!important}
+/* el anuncio ocupa su sitio (1 o 2 líneas) y la barra se coloca justo debajo, sobre el carrusel */
+body.tema-reel:has(.rh) .announcement{position:relative!important;top:auto;left:auto;right:auto}
+body.tema-reel:has(.rh) .header-shell{top:auto!important;background:linear-gradient(180deg,rgba(14,5,4,.5),rgba(14,5,4,0))!important}
+body.tema-reel .site-header{min-height:84px}
+@media(min-width:701px){body.tema-reel .rh{height:clamp(620px,calc(100svh - 34px),890px)}}
+body.tema-reel .wordmark .header-emblem{width:64px}
+body.tema-reel .rh-brand{font:400 25px/1 var(--rk-anton);letter-spacing:.07em}
+body.tema-reel .site-header nav{gap:34px}
+body.tema-reel .site-header nav a{padding-block:6px;background:linear-gradient(var(--rk-gold),var(--rk-gold)) 0 100%/0 2px no-repeat;transition:background-size .25s ease,color .2s}
+body.tema-reel .site-header nav a:hover,body.tema-reel .site-header nav a:focus-visible{background-size:100% 2px}
+[dir=rtl] body.tema-reel .site-header nav a{background-position:100% 100%}
+body.tema-reel .site-header .language-switcher select{min-height:44px;border-radius:999px;border:1px solid rgba(255,246,234,.38);background:rgba(0,0,0,.2);color:var(--rk-cream);padding-inline:16px 12px;box-shadow:none;backdrop-filter:none}
+body.tema-reel .site-header .language-switcher select:hover{border-color:var(--rk-gold)}
+body.tema-reel .site-header .language-switcher option{color:#1B0E0C;background:#FFF6EA}
+body.tema-reel .site-header .bag-button{min-height:44px;border-radius:999px;padding:0 7px 0 18px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+@media(max-width:640px){
+  body.tema-reel .announcement{min-height:30px;font-size:9.5px}
+  body.tema-reel .site-header .language-switcher select{padding-inline:12px 4px;width:100px}
+  body.tema-reel .site-header{min-height:62px}
+  body.tema-reel .wordmark .header-emblem{width:42px}
+  body.tema-reel .rh-brand{font-size:17px}
+}
+/* carrusel: cambio más rápido (3,3 s), entrada con impulso y barra de progreso en el punto activo */
+.rh-slide{transition:opacity .45s ease,visibility 0s linear .45s}
+.rh-slide.is-active{transition:opacity .45s ease,visibility 0s}
+.rh-slide.is-active .rh-stage{animation:rh-drop .8s cubic-bezier(.34,1.4,.64,1) both}
+.rh-back .rh-slide.is-active .rh-stage{animation-name:rh-drop-b}
+@keyframes rh-drop{from{transform:translateX(14vw) scale(.8) rotate(7deg);opacity:0}}
+@keyframes rh-drop-b{from{transform:translateX(-14vw) scale(.8) rotate(-7deg);opacity:0}}
+.rh-slide.is-leaving .rh-stage{animation:rh-out .45s ease-in both}
+.rh-back .rh-slide.is-leaving .rh-stage{animation-name:rh-out-b}
+@keyframes rh-out{to{transform:translateX(-12vw) scale(.92);opacity:0}}
+@keyframes rh-out-b{to{transform:translateX(12vw) scale(.92);opacity:0}}
+.rh-slide.is-active .rh-word{animation:rh-word .65s cubic-bezier(.2,.9,.25,1) both}
+.rh-back .rh-slide.is-active .rh-word{animation-name:rh-word-b}
+@keyframes rh-word{from{transform:translate(calc(-50% + 20vw),-50%) scale(1.15);opacity:0}}
+@keyframes rh-word-b{from{transform:translate(calc(-50% - 20vw),-50%) scale(1.15);opacity:0}}
+.rh-slide.is-active .rh-ings{animation:rh-in .7s cubic-bezier(.2,.8,.2,1) both}
+.rh-slide.is-active .rh-ing{animation:rh-pop .6s cubic-bezier(.34,1.6,.64,1) calc(.12s + var(--d) * .3) both,rh-float 6s ease-in-out var(--d) infinite}
+@keyframes rh-pop{from{scale:0;opacity:0}}
+.rh-slide.is-active .rh-main{animation:rh-bob 5s ease-in-out infinite,rh-kb 3.8s ease-out both}
+@keyframes rh-kb{from{scale:.97}to{scale:1.06}}
+.rh-slide.is-active .rh-copy{animation:rh-in-copy .55s .05s cubic-bezier(.2,.8,.2,1) both}
+.rh-slide.is-active .rh-head span:nth-child(2){animation:rh-up .5s .2s cubic-bezier(.2,.8,.2,1) both}
+.rh-slide.is-active .rh-sub{animation:rh-up .5s .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rh-up{from{transform:translateY(22px);opacity:0}}
+.rh-dots button[aria-current]{width:36px}
+.rh-dots button[aria-current]::after{width:30px;background:rgba(255,246,234,.35)}
+.rh-dots button[aria-current]::before{content:"";position:absolute;left:3px;top:50%;width:30px;height:8px;border-radius:99px;background:var(--rk-cream);z-index:1;transform:translateY(-50%) scaleX(0);transform-origin:left center;animation:rh-prog var(--rh-delay,3300ms) linear forwards}
+[dir=rtl] .rh-dots button[aria-current]::before{transform-origin:right center}
+@keyframes rh-prog{to{transform:translateY(-50%) scaleX(1)}}
+.rh-hold .rh-dots button[aria-current]::before{animation:none;transform:translateY(-50%) scaleX(1)}
+@media(prefers-reduced-motion:reduce){
+  .rh-slide.is-active .rh-stage,.rh-slide.is-leaving .rh-stage,.rh-slide.is-active .rh-word,.rh-slide.is-active .rh-ings,.rh-slide.is-active .rh-ing,.rh-slide.is-active .rh-main,.rh-slide.is-active .rh-copy,.rh-slide.is-active .rh-head span,.rh-slide.is-active .rh-sub,.rh-dots button[aria-current]::before{animation:none!important}
+  .rh-dots button[aria-current]::before{transform:translateY(-50%) scaleX(1)}
+}
