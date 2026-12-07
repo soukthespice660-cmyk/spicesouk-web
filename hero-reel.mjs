@@ -94,3 +94,23 @@ document.addEventListener('click', e => {
   if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
   t.focus({ preventScroll: true });
 });
+
+// Carta: los platos con foto de plato entero flotan sobre la tarjeta (recortes de assets/reel). El resto conserva su foto.
+{
+  const FLOTA = {
+    'chorba-frik': ['chorba', 380, 640], tajin: ['tajin', 380, 640], salad: ['ensalada', 380, 640], mechouiya: ['mechouiya', 380, 640],
+    loubia: ['loubia', 340, 448], ojja: ['ojja', 380, 640], kamouniya: ['kamouniya', 512]
+  };
+  const grid = document.getElementById('food-grid');
+  let k = 0;
+  const flota = () => grid.querySelectorAll('.card-photo img:not([data-flota])').forEach(im => {
+    const m = /product-woven-([a-z-]+)-card\.webp/.exec(im.getAttribute('src') || ''); const f = m && FLOTA[m[1]];
+    im.dataset.flota = f ? '1' : '0'; if (!f) return;
+    const [n, ...w] = f;
+    im.src = `assets/reel/${n}-${w[w.length - 1]}.webp`;
+    im.srcset = w.map(x => `assets/reel/${n}-${x}.webp ${x}w`).join(', '); im.sizes = '(max-width:640px) 42vw, 320px';
+    const p = im.closest('.card-photo'); p.classList.add('flota'); p.style.setProperty('--fd', (-(k++ % 5) * 1.1) + 's');
+    p.closest('.food-card')?.classList.add('flota-card');
+  });
+  if (grid) { flota(); new MutationObserver(flota).observe(grid, { childList: true, subtree: true }); }
+}

@@ -445,3 +445,21 @@ body.tema-reel .site-header nav a{white-space:nowrap}
 }
 /* árabe: la cola de letras como «ي» o «ج» sale de la caja y el relleno degradado la recortaba; se da aire a la caja */
 [dir=rtl] .rh-word{padding:.24em .14em;line-height:1.05}
+/* carta: plato flotando sobre la tarjeta crema, con sombra que se encoge al subir (2026-12-07) */
+body.tema-reel .food-grid{row-gap:64px!important;padding-top:36px}
+body.tema-reel .food-card.flota-card{overflow:visible!important}
+body.tema-reel .card-photo.flota{overflow:visible!important;height:250px;display:grid;place-items:center;border-radius:22px 22px 0 0;background:radial-gradient(60% 55% at 50% 58%,#F3E2C3 0%,rgba(243,226,195,0) 70%)!important}
+body.tema-reel .card-photo.flota::after{content:"";position:absolute;left:50%;bottom:16px;width:64%;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(58,20,10,.38),rgba(58,20,10,0));transform:translateX(-50%);animation:carta-sombra 6s ease-in-out var(--fd,0s) infinite}
+body.tema-reel .card-photo.flota img{position:relative;z-index:1;width:auto!important;height:auto!important;max-width:80%;max-height:236px;object-fit:contain;margin-top:-50px;filter:drop-shadow(0 10px 12px rgba(40,12,6,.28));rotate:-4deg;transform:none!important;animation:carta-flota 6s ease-in-out var(--fd,0s) infinite;transition:scale .4s cubic-bezier(.34,1.5,.64,1),rotate .4s}
+body.tema-reel .food-card.flota-card:hover .card-photo.flota img{scale:1.06;rotate:0deg}
+@keyframes carta-flota{0%,100%{translate:0 6px}50%{translate:0 -8px}}
+@keyframes carta-sombra{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(.78);opacity:.6}}
+body.tema-reel .food-card.flota-card .card-content{border-top:1px solid rgba(184,138,53,.35)}
+@media(max-width:640px){body.tema-reel .card-photo.flota{height:210px}body.tema-reel .card-photo.flota::after{bottom:30px;width:56%}body.tema-reel .card-photo.flota img{max-height:200px;margin-top:-42px}body.tema-reel .food-grid{row-gap:56px!important}}
+/* vista «Lista» (móvil): foto pequeña al lado, sin salir de la tarjeta */
+body.tema-reel .food-grid[data-view=list]{row-gap:15px!important;padding-top:0}
+body.tema-reel .food-grid[data-view=list] .card-photo.flota{height:auto;border-radius:22px 0 0 22px}
+body.tema-reel .food-grid[data-view=list] .card-photo.flota img{margin-top:0;max-width:88%;max-height:88%}
+body.tema-reel .food-grid[data-view=list] .card-photo.flota::after{bottom:10px;height:12px}
+body.tema-reel .food-grid[data-view=list] .food-card.flota-card .card-content{border-top:0}
+@media(prefers-reduced-motion:reduce){body.tema-reel .card-photo.flota img,body.tema-reel .card-photo.flota::after{animation:none}}
