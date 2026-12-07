@@ -443,3 +443,5 @@ body.tema-reel .site-header nav a{white-space:nowrap}
   .rh-slide.is-active .rh-stage,.rh-slide.is-leaving .rh-stage,.rh-slide.is-active .rh-word,.rh-slide.is-active .rh-ings,.rh-slide.is-active .rh-ing,.rh-slide.is-active .rh-main,.rh-slide.is-active .rh-copy,.rh-slide.is-active .rh-head span,.rh-slide.is-active .rh-sub,.rh-dots button[aria-current]::before{animation:none!important}
   .rh-dots button[aria-current]::before{transform:translateY(-50%) scaleX(1)}
 }
+/* árabe: la cola de letras como «ي» o «ج» sale de la caja y el relleno degradado la recortaba; se da aire a la caja */
+[dir=rtl] .rh-word{padding:.24em .14em;line-height:1.05}
