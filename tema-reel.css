@@ -400,6 +400,8 @@ body.tema-reel .site-header .language-switcher select{min-height:44px;border-rad
 body.tema-reel .site-header .language-switcher select:hover{border-color:var(--rk-gold)}
 body.tema-reel .site-header .language-switcher option{color:#1B0E0C;background:#FFF6EA}
 body.tema-reel .site-header .bag-button{min-height:44px;border-radius:999px;padding:0 7px 0 18px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+body.tema-reel .site-header nav a{white-space:nowrap}
+@media(max-width:1180px){body.tema-reel .site-header nav{gap:16px}body.tema-reel .site-header nav a{letter-spacing:.1em}body.tema-reel .rh-brand{font-size:19px}body.tema-reel .wordmark .header-emblem{width:52px}body.tema-reel .site-header .bag-button{letter-spacing:.06em}}
 @media(max-width:640px){
   body.tema-reel .announcement{min-height:30px;font-size:9.5px}
   body.tema-reel .site-header .language-switcher select{padding-inline:12px 4px;width:100px}
