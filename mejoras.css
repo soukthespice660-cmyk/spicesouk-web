@@ -615,3 +615,5 @@ footer.site-footer{width:100%!important;max-width:none!important;margin:48px 0 0
 .dish-how{padding-left:1.2em;line-height:1.7;max-width:65ch}
 .dish-links,.dish-rel{font-size:15px}
 .dish-links a,.dish-rel a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.minimum-cart-notice .minimum-progress{display:block;height:5px;margin-top:10px;border-radius:3px;background:#2a0a1220;overflow:hidden}.minimum-progress i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8a1f2e,#c9a14a);transition:width .35s ease}.minimum-cart-notice.reached .minimum-progress i{background:#50684b}@media(prefers-reduced-motion:reduce){.minimum-progress i{transition:none}}

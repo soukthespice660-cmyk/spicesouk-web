@@ -78,7 +78,7 @@ function updateBag() {
 }
 function renderCartExtras() {
   const container=$('#cart-extras');container.replaceChildren();
-  const gap=minimumOrderShortfall(cart,MENU,CONFIG.minimumOrderCents,selectedTip());const minimum=el('p',`minimum-cart-notice${gap===0?' reached':''}`);minimum.setAttribute('role','status');minimum.textContent=`${translate('Minimum order')}: ${money(CONFIG.minimumOrderCents)} · ${gap===null?translate('Prices pending'):gap>0?`${translate('Still to add')}: ${money(gap)}`:translate('Minimum reached')}`;container.append(minimum);
+  const gap=minimumOrderShortfall(cart,MENU,CONFIG.minimumOrderCents,selectedTip());const minimum=el('p',`minimum-cart-notice${gap===0?' reached':''}`);minimum.setAttribute('role','status');minimum.textContent=`${translate('Minimum order')}: ${money(CONFIG.minimumOrderCents)} · ${gap===null?translate('Prices pending'):gap>0?`${translate('Still to add')}: ${money(gap)}`:translate('Minimum reached')}`;if(gap!==null){const pct=Math.round(Math.min(1,Math.max(0,(CONFIG.minimumOrderCents-gap)/CONFIG.minimumOrderCents))*100);const bar=el('span','minimum-progress');bar.setAttribute('aria-hidden','true');const fill=el('i','');fill.style.width=pct+'%';bar.append(fill);minimum.append(bar);}container.append(minimum);
   const more=el('button','secondary continue-shopping','Continue choosing dishes');more.type='button';
   more.addEventListener('click',()=>{$('#cart-dialog').close();$('#food-grid').scrollIntoView({block:'start'});});container.append(more);
   const groups=[{id:'drinks',title:'Add a drink',ids:['coca-cola-can','coca-cola-zero-can','sprite-can','iced-tea-lemon-can']},{id:'dishes',title:'Something extra to enjoy',ids:['brik','tajin','libanaise','mechouiya','tunisian-salad']}];
