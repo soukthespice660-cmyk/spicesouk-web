@@ -13,7 +13,7 @@ const store = {
   sget: k => { try { return sessionStorage.getItem(k); } catch { return null; } },
   sset: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} }
 };
-const audio = new Audio('ambiente-v6.mp3');
+const audio = new Audio('ambiente-v7.mp3');
 audio.loop = true;
 audio.preload = 'auto';
 audio.volume = Math.min(1, Math.max(0, parseFloat(store.get('sw-music-vol') ?? '0.25')));
