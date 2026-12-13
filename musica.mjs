@@ -79,4 +79,41 @@ document.addEventListener('visibilitychange', () => {
   else if (audio._auto) { audio._auto = false; start(); }
 });
 paint();
-if (store.get('sw-music-pref') !== 'off') start();
+// Pantalla de entrada: el clic o toque da permiso al navegador para que la música suene desde el principio.
+const V = {
+  es: { phrase: 'Raíces tunecinas.<br><em>Alma madrileña.</em>', enter: 'Entrar', label: 'Bienvenida' },
+  en: { phrase: 'Tunisian roots.<br><em>Madrid soul.</em>', enter: 'Enter', label: 'Welcome' },
+  fr: { phrase: 'Racines tunisiennes.<br><em>Âme madrilène.</em>', enter: 'Entrer', label: 'Bienvenue' },
+  aeb: { phrase: 'أصول تونسية<br><em>وروح مدريد</em>', enter: 'ادخل', label: 'مرحبا' }
+};
+const vt = V[lang] || V[lang.slice(0, 2)] || V.es;
+function openVeil() {
+  const v = document.createElement('div');
+  v.className = 'entry-veil';
+  v.setAttribute('role', 'dialog');
+  v.setAttribute('aria-modal', 'true');
+  v.setAttribute('aria-label', vt.label);
+  v.innerHTML = `<div class="ev-card"><img src="assets/header-emblem.webp" alt="The Spice Souk" width="192" height="149" decoding="async"><p class="ev-phrase">${vt.phrase}</p><button type="button" class="ev-go">${vt.enter}</button></div>`;
+  document.body.appendChild(v);
+  document.body.classList.add('ev-open');
+  const go = v.querySelector('.ev-go');
+  function close() {
+    store.sset('sw-entered', '1');
+    store.set('sw-music-pref', 'on');
+    start();
+    v.classList.add('is-out');
+    document.body.classList.remove('ev-open');
+    setTimeout(() => v.remove(), 700);
+    removeEventListener('keydown', onKey, true);
+  }
+  function onKey(e) {
+    if (e.key === 'Tab') { e.preventDefault(); go.focus(); }
+  }
+  go.addEventListener('click', close);
+  addEventListener('keydown', onKey, true);
+  go.focus();
+}
+const prefNow = store.get('sw-music-pref');
+if (prefNow === 'off') { /* el visitante eligió silencio: se respeta */ }
+else if (store.sget('sw-entered') === '1') start();
+else openVeil();
