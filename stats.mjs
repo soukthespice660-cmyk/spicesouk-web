@@ -63,4 +63,11 @@ window.open=function(url,...rest){
   if(typeof url==='string'&&url.includes('wa.me'))send('pedido_carrito');
   return nativeOpen.call(this,url,...rest);
 };
+// Embudo del carrito de platos (sin datos personales): plato añadido, carrito abierto con algo dentro, intento de pedido.
+document.addEventListener('spice:added',e=>send(('plato_'+String(e.detail||'')).toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,40)));
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-open-cart]');
+  if(b&&Number(b.querySelector('[data-count]')?.textContent||0)>0)send('carrito_abierto');
+},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#order-button'))send('carrito_intento');},true);
 send('pageview');
