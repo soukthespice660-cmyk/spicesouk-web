@@ -674,6 +674,16 @@ export const STRINGS = {
     "es": "Fecha y hora preferidas",
     "tn": "النهار والوقت اللي تحب"
   },
+  "To agree on WhatsApp": {
+    "fr": "À convenir sur WhatsApp",
+    "es": "A acordar por WhatsApp",
+    "tn": "نتفاهمو عليه في واتساب"
+  },
+  "Madrid time. Leave it empty and we will agree it on WhatsApp.": {
+    "fr": "Heure de Madrid. Laissez vide et nous la fixerons sur WhatsApp.",
+    "es": "Hora de Madrid. Si la dejas vacía, la acordamos por WhatsApp.",
+    "tn": "بتوقيت مدريد. كان تخليه فارغ نتفاهمو عليه في واتساب."
+  },
   "Madrid time. Subject to confirmation.": {
     "fr": "Heure de Madrid. À confirmer.",
     "es": "Hora de Madrid. Sujeto a confirmación.",

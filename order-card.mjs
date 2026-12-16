@@ -164,7 +164,7 @@ export async function createOrderCards(cart,menu,customer,t,rtl=false) {
 
       const rows=[[t('Full name:'),customer.name],[t('Method:'),t(customer.fulfilment==='delivery'?'Delivery':'Takeaway')],
         ...(customer.fulfilment==='delivery'?[[t('Address:'),customer.address]]:[]),
-        [t('Preferred time (Madrid):'),shortTime(customer.time)],['WhatsApp',customer.phone],
+        [t('Preferred time (Madrid):'),String(customer.time||'').trim()?shortTime(customer.time):t('To agree on WhatsApp')],...(String(customer.phone||'').trim()?[['WhatsApp',customer.phone]]:[]),
         ...(customer.notes.trim()?[[t('Notes:'),customer.notes]]:[])];
       for(const [k,v] of rows) {
         put(label(k).toUpperCase(),X(MARGIN),y,{font:sans(16,600),color:C.gold,spacing:'3px'});

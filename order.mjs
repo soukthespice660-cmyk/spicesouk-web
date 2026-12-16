@@ -81,10 +81,10 @@ export function validateOrder(cart, menu, customer, number, now=Date.now(),minim
   if (!['delivery','takeaway'].includes(customer.fulfilment)) errors.push('Choose delivery or takeaway.');
   if (customer.fulfilment === 'delivery' && !clean(customer.address)) errors.push('Enter your delivery address.');
   if (customer.fulfilment === 'delivery' && customer.addressConfirmed !== 'on') errors.push('Confirm that your delivery address is correct.');
-  const requested=madridTimestamp(customer.time);
-  if (!Number.isFinite(requested)) errors.push('Choose a valid, unambiguous date and time in Madrid.');
+  const requested=clean(customer.time)?madridTimestamp(customer.time):null;
+  if (requested===null) { /* Hora opcional: si la deja vacía, se acuerda por WhatsApp. */ }
+  else if (!Number.isFinite(requested)) errors.push('Choose a valid, unambiguous date and time in Madrid.');
   else if(requested < Number(now)+MINIMUM_NOTICE_HOURS*3600000) errors.push('Choose a time later than now (Madrid time).');
-  if (!/^[+\d\s().-]+$/.test(clean(customer.phone)) || !/^\d{7,15}$/.test(clean(customer.phone).replace(/\D/g,''))) errors.push('Enter a valid contact phone number.');
   try {
     tipAmount(customer.tipCents);
     if(cart.length&&minimumOrderShortfall(cart,menu,minimum,customer.tipCents)>0)errors.push('Your order is below the minimum amount.');
@@ -113,7 +113,7 @@ export function orderMessage(cart, menu, customer, t=value=>value) {
     `*${t('Full name:')}* ${clean(customer.name)}`,
     `*${t('Method:')}* ${t(delivery ? 'Delivery' : 'Takeaway')}`,
     ...(delivery ? [`*${t('Address:')}* ${clean(customer.address)}`] : []),
-    `*${t('Preferred time (Madrid):')}* ${prettyTime(customer.time)}`,
+    `*${t('Preferred time (Madrid):')}* ${clean(customer.time)?prettyTime(customer.time):t('To agree on WhatsApp')}`,
     ...(clean(customer.phone) ? [`*WhatsApp:* ${prettyPhone(customer.phone)}`] : []),
     ...(notes ? [`*${t('Notes:')}* ${notes}`] : []),'',
     t('Please confirm my order and preferred time.'),
