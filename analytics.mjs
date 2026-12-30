@@ -44,10 +44,14 @@ const reject=document.createElement('button');reject.type='button';reject.textCo
 buttons.append(accept,reject);banner.append(title,body,policy,buttons);document.body.append(banner);
 const settings=document.createElement('button');settings.type='button';settings.className='text-button analytics-settings';settings.lang=textLang;settings.textContent=text.settings;
 let footer=document.querySelector('footer');if(!footer){footer=document.createElement('footer');footer.className='wrap';document.body.append(footer);}footer.append(settings);
-settings.addEventListener('click',()=>{banner.hidden=false;title.focus();});
+let fromSettings=false;
+settings.addEventListener('click',()=>{fromSettings=true;banner.hidden=false;title.focus();});
 function choose(choice){
   try{localStorage.setItem(key,JSON.stringify({choice,time:Date.now()}));}catch{/* Keep this visit usable when storage is blocked. */}
-  banner.hidden=true;settings.focus();
+  banner.hidden=true;
+  // Solo se vuelve al pie si el aviso se abrió desde allí; en la primera visita la página no se mueve.
+  if(fromSettings)settings.focus({preventScroll:true});
+  fromSettings=false;
   if(choice==='granted'){enableAnalytics();return;}
   window[`ga-disable-${id}`]=true;
   window.gtag('consent','update',{analytics_storage:'denied'});

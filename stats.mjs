@@ -70,4 +70,6 @@ document.addEventListener('click',e=>{
   if(b&&Number(b.querySelector('[data-count]')?.textContent||0)>0)send('carrito_abierto');
 },true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#order-button'))send('carrito_intento');},true);
+// Motivo por el que no se pudo enviar (error_hora, error_nombre…): solo el código, nunca lo que escribió el cliente.
+document.addEventListener('spice:order-error',e=>send(('error_'+String(e.detail||'')).toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,40)));
 send('pageview');

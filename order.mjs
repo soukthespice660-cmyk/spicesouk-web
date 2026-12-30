@@ -113,7 +113,7 @@ export function orderMessage(cart, menu, customer, t=value=>value) {
     `*${t('Full name:')}* ${clean(customer.name)}`,
     `*${t('Method:')}* ${t(delivery ? 'Delivery' : 'Takeaway')}`,
     ...(delivery ? [`*${t('Address:')}* ${clean(customer.address)}`] : []),
-    `*${t('Preferred time (Madrid):')}* ${clean(customer.time)?prettyTime(customer.time):t('To agree on WhatsApp')}`,
+    `*${t('Preferred time (Madrid):')}* ${clean(customer.time)?prettyTime(customer.time):t(customer.asap?'As soon as possible':'To agree on WhatsApp')}`,
     ...(clean(customer.phone) ? [`*WhatsApp:* ${prettyPhone(customer.phone)}`] : []),
     ...(notes ? [`*${t('Notes:')}* ${notes}`] : []),'',
     t('Please confirm my order and preferred time.'),

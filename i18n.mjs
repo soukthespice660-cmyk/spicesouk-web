@@ -1,17 +1,20 @@
 // Short explanations of traditional dishes for international visitors.
 export const DISH_EXPLANATIONS = {
-  'chorba-frik': {en:'Traditional Tunisian Frik Soup.',fr:'Soupe Tunisienne Traditionnelle Au Frik.',es:'Sopa Tradicional Tunecina De Frik.'},
-  loubya: {en:'Tunisian Bean Stew.',fr:'Ragoût Tunisien De Haricots.',es:'Guiso Tunecino De Alubias.'},
-  'riz-djerbien': {en:'Djerba-Style Steamed Rice.',fr:'Riz À La Vapeur À La Façon De Djerba.',es:'Arroz Al Vapor Al Estilo De Djerba.'},
-  ojja: {en:'Tunisian Eggs In A Spiced Sauce. Choose normal Ojja or Ojja with merguez.',fr:'Œufs À La Tunisienne En Sauce Épicée. Choisissez nature ou avec merguez.',es:'Huevos En Salsa Especiada A La Tunecina. Elige normal o con merguez.'},
-  kamouniya: {en:'Tunisian Cumin-Scented Stew.',fr:'Ragoût Tunisien Parfumé Au Cumin.',es:'Guiso Tunecino Aromatizado Con Comino.'},
-  kafteji: {en:'Tunisian Chopped Fried Vegetables. Enjoy as a plate or sandwich; merguez available as a supplement.',fr:'Légumes Frits Et Hachés À La Tunisienne. En assiette ou sandwich ; merguez en supplément.',es:'Verduras Fritas Y Picadas A La Tunecina. En plato o bocadillo; merguez como suplemento.'},
-  tajin: {en:'Tunisian Oven-Baked Thick Omelette.',fr:'Omelette Épaisse Tunisienne Cuite Au Four.',es:'Tortilla Gruesa Tunecina Al Horno.'},
-  mechouiya: {en:'Grilled Vegetable Salad.',fr:'Salade De Légumes Grillés.',es:'Ensalada De Verduras Asadas.'},
-  brik: {en:'Crispy Tunisian Filled Pastry.',fr:'Fine Feuille Croustillante Farcie À La Tunisienne.',es:'Masa Fina Crujiente Y Rellena A La Tunecina.'},
-  libanaise: {en:'Toasted Filled Sandwich. Choose chicken, beef or merguez and make it yours.',fr:'Sandwich Garni Et Grillé. Choisissez poulet, bœuf ou merguez et composez-le à votre goût.',es:'Bocadillo Relleno Y Tostado. Elige pollo, ternera o merguez y hazlo a tu gusto.',tn:'La Libanaise محمّصة. اختار دجاج، بقري ولا مرقاز وعلى كيفك.'}
+  'chorba-frik': {en:'Traditional Tunisian frik soup.',fr:'Soupe tunisienne traditionnelle au frik.',es:'Sopa tradicional tunecina de frik.'},
+  loubya: {en:'Tunisian bean stew.',fr:'Ragoût tunisien de haricots.',es:'Guiso tunecino de alubias.'},
+  'riz-djerbien': {en:'Djerba-style steamed rice.',fr:'Riz à la vapeur à la façon de Djerba.',es:'Arroz al vapor al estilo de Djerba.'},
+  ojja: {en:'Tunisian eggs in a spiced sauce. Choose normal Ojja or Ojja with merguez.',fr:'Œufs à la tunisienne en sauce épicée. Choisissez nature ou avec merguez.',es:'Huevos en salsa especiada a la tunecina. Elige normal o con merguez.'},
+  kamouniya: {en:'Tunisian cumin-scented stew.',fr:'Ragoût tunisien parfumé au cumin.',es:'Guiso tunecino aromatizado con comino.'},
+  kafteji: {en:'Tunisian chopped fried vegetables. Enjoy as a plate or sandwich; merguez available as a supplement.',fr:'Légumes frits et hachés à la tunisienne. En assiette ou sandwich ; merguez en supplément.',es:'Verduras fritas y picadas a la tunecina. En plato o bocadillo; merguez como suplemento.'},
+  tajin: {en:'Tunisian oven-baked thick omelette.',fr:'Omelette épaisse tunisienne cuite au four.',es:'Tortilla gruesa tunecina al horno.'},
+  mechouiya: {en:'Grilled vegetable salad.',fr:'Salade de légumes grillés.',es:'Ensalada de verduras asadas.'},
+  brik: {en:'Crispy Tunisian filled pastry.',fr:'Fine feuille croustillante farcie à la tunisienne.',es:'Masa fina crujiente y rellena a la tunecina.'},
+  libanaise: {en:'Toasted filled sandwich. Choose chicken, beef or merguez and make it yours.',fr:'Sandwich garni et grillé. Choisissez poulet, bœuf ou merguez et composez-le à votre goût.',es:'Bocadillo relleno y tostado. Elige pollo, ternera o merguez y hazlo a tu gusto.',tn:'La Libanaise محمّصة. اختار دجاج، بقري ولا مرقاز وعلى كيفك.'}
 };
 export const STRINGS = {
+  'As soon as possible':{fr:'Dès que possible',es:'Lo antes posible',tn:'في أقرب وقت'},
+  'WhatsApp did not open? Tap here.':{fr:'WhatsApp ne s’est pas ouvert ? Touchez ici.',es:'¿No se abrió WhatsApp? Toca aquí.',tn:'واتساب ما تحلّش؟ انزل هنا.'},
+  'One detail left before we can send your order:':{fr:'Il manque un détail pour envoyer votre commande :',es:'Falta un detalle para enviar tu pedido:',tn:'مازالت حاجة باش نبعثو طلبيتك:'},
   'Custom amount':{fr:'Montant personnalisé',es:'Importe personalizado',tn:'مبلغ على كيفك'},
   'Custom tip (€)':{fr:'Pourboire personnalisé (€)',es:'Propina personalizada (€)',tn:'مبلغ البقشيش (€)'},
   'Leave a tip (optional)':{fr:'Laisser un pourboire (facultatif)',es:'Añade una propina (opcional)',tn:'زيد بقشيش (اختياري)'},
@@ -70,7 +73,7 @@ export const STRINGS = {
   'Sharing is unavailable. Download the card and attach it in WhatsApp.':{fr:'Partage indisponible. Téléchargez la carte et joignez-la dans WhatsApp.',es:'No se puede compartir aquí. Descarga la carta y adjúntala en WhatsApp.',tn:'المشاركة موش متوفّرة. حمّل الورقة وزيدها في واتساب.'},
   'Could not create the order card. Please try again.':{fr:'Impossible de créer la carte. Réessayez.',es:'No se pudo crear la carta. Inténtalo de nuevo.',tn:'ما نجّمنّاش نحضّروا الورقة. عاود جرّب.'},
   "Tuna": {fr:"Thon",es:"Atún",tn:"تن"},
-  "Choose Your Filling": {fr:"Choisissez Votre Garniture",es:"Elige Tu Relleno",tn:"اختار الحشو"},
+  "Choose Your Filling": {fr:"Choisissez votre garniture",es:"Elige tu relleno",tn:"اختار الحشو"},
   "WhatsApp number": {fr:"Numéro WhatsApp",es:"Número de WhatsApp",tn:"نومرو واتساب"},
   "Street, number and postcode. Add floor and door if applicable.": {fr:"Rue, numéro et code postal. Ajoutez étage et porte si nécessaire.",es:"Calle, número y código postal. Añade piso y puerta si corresponde.",tn:"النهج، الرقم والرمز البريدي. زيد الطابق ورقم الباب كان يلزم."},
   "Delivery fee depends on your address and is confirmed on WhatsApp before we confirm your order. It is not included in the food subtotal.": {fr:"Les frais de livraison dépendent de votre adresse et sont confirmés sur WhatsApp avant validation de la commande. Ils ne sont pas inclus dans le sous-total des plats.",es:"El precio de entrega depende de tu dirección y se confirma por WhatsApp antes de confirmar el pedido. No está incluido en el subtotal de los productos.",tn:"سوم التوصيل حسب عنوانك ويتأكد على واتساب قبل ما نأكدوا الطلب. موش داخل في مجموع الماكلة."},
@@ -250,23 +253,23 @@ export const STRINGS = {
     "tn": "هريسة"
   },
   "Choose Your Meat": {
-    "fr": "Choisissez Votre Viande",
-    "es": "Elige La Carne",
+    "fr": "Choisissez votre viande",
+    "es": "Elige la carne",
     "tn": "اختار اللحم"
   },
   "Choose Your Ojja": {
-    "fr": "Choisissez Votre Ojja",
-    "es": "Elige Tu Ojja",
+    "fr": "Choisissez votre ojja",
+    "es": "Elige tu ojja",
     "tn": "اختار العجة"
   },
   "Plate Or Sandwich?": {
     "fr": "Assiette Ou Sandwich ?",
-    "es": "¿Plato O Bocadillo?",
+    "es": "¿Plato o bocadillo?",
     "tn": "صحن ولا سندويتش؟"
   },
   "Choose Your Option": {
-    "fr": "Choisissez Votre Option",
-    "es": "Elige Tu Opción",
+    "fr": "Choisissez votre option",
+    "es": "Elige tu opción",
     "tn": "اختار اللي تحب"
   },
   "Choose options": {

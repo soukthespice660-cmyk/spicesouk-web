@@ -5,7 +5,7 @@ import { translate, localizedMenu, initializeLocale, language } from './locale.m
 import { createOrderCards } from './order-card.mjs';
 import { tipAmount, tipFromEuros } from './order.mjs';
 const MENU=localizedMenu(SOURCE_MENU);
-import { addLine, changeQuantity, hydrateCart, lineDetails, money, subtotal, validateOrder, validNumber, orderMessage, whatsappUrl, googleMapsUrl, minimumOrderTime, minimumOrderShortfall } from './order.mjs';
+import { addLine, changeQuantity, hydrateCart, lineDetails, money, subtotal, validateOrder, validNumber, orderMessage, whatsappUrl, googleMapsUrl, minimumOrderTime, minimumOrderShortfall, madridTimestamp } from './order.mjs';
 const $ = selector => document.querySelector(selector);
 const el = (tag, className, text) => { const node = document.createElement(tag); if(className) node.className = className; if(text !== undefined) node.textContent = translate(text); return node; };
 const STORAGE = 'spice-souk-cart-v1';
@@ -106,7 +106,7 @@ function renderCart() {
 }
 function updateCheckoutState() {
   updateTipTotals();renderCartExtras();
-  const blockers=[];if(!validNumber(CONFIG.whatsappNumber))blockers.push('WhatsApp ordering will open once our number is connected.');if(cart.some(line=>lineDetails(line,MENU).item.placeholder)||subtotal(cart,MENU)===null)blockers.push('Prices are being finalised. Your bag is a draft for now.');$('#checkout-status').textContent=blockers.map(message=>translate(message)).join(' ');$('#order-button').disabled=blockers.length>0||!cart.length||minimumOrderShortfall(cart,MENU,CONFIG.minimumOrderCents,selectedTip())>0;
+  const blockers=[];if(!validNumber(CONFIG.whatsappNumber))blockers.push('WhatsApp ordering will open once our number is connected.');if(cart.some(line=>lineDetails(line,MENU).item.placeholder)||subtotal(cart,MENU)===null)blockers.push('Prices are being finalised. Your bag is a draft for now.');clearProblems();$('#checkout-status').textContent=blockers.map(message=>translate(message)).join(' ');const missing=minimumOrderShortfall(cart,MENU,CONFIG.minimumOrderCents,selectedTip());if(!blockers.length&&cart.length&&missing>0)$('#checkout-status').textContent=`${translate('Minimum order')}: ${money(CONFIG.minimumOrderCents)} · ${translate('Still to add')}: ${money(missing)}`;$('#order-button').disabled=blockers.length>0||!cart.length||minimumOrderShortfall(cart,MENU,CONFIG.minimumOrderCents,selectedTip())>0;
 }
 document.querySelectorAll('[data-open-cart]').forEach(button=>button.addEventListener('click',()=>{checkout.elements.time.min=minimumOrderTime();renderCart();openDialog('cart-dialog');}));
 $('#search').addEventListener('input',renderMenu);
@@ -124,14 +124,65 @@ function updateTipTotals(){
   $('#tip-total').textContent=money(tip);
   $('#order-total').textContent=total===null?translate('To be confirmed'):money(total+tip);
 }
+$('#tip-amount').querySelectorAll('option').forEach(option=>{if(Number(option.value)>0)option.textContent=money(Number(option.value));});
 $('#tip-amount').addEventListener('change',updateCheckoutState);
 $('#custom-tip').addEventListener('input',updateCheckoutState);
 function checkoutCustomer(){
   const customer=Object.fromEntries(new FormData(checkout));
   if(customer.tipCents==='custom')customer.tipCents=tipFromEuros($('#custom-tip').value);
+  // La hora elegida acaba de pasar (hasta 60 min): no se bloquea el pedido, se manda como «Lo antes posible».
+  const asked=customer.time?madridTimestamp(customer.time):NaN;
+  if(asked<Date.now()&&asked>Date.now()-3600000){customer.time='';customer.asap='1';}
   return customer;
 }
-checkout.addEventListener('submit',event=>{event.preventDefault();const customer=checkoutCustomer();const errors=validateOrder(cart,MENU,customer,CONFIG.whatsappNumber).map(error=>translate(error));if(errors.length){$('#checkout-status').textContent=errors.join(' ');return;}try{const message=orderMessage(cart,MENU,customer,translate);const url=whatsappUrl(CONFIG.whatsappNumber,message);window.open(url,'_blank','noopener,noreferrer');showOffersReminder();$('#checkout-status').textContent='Your prepared message opened in WhatsApp. Review it and tap send. Your bag stays here until you clear it.';}catch(error){$('#checkout-status').textContent=translate(error.message);}});
+// Validación propia: el aviso del navegador no se ve bien en el móvil y no dejaba rastro. Cada problema lleva un código para el contador, sin datos personales.
+checkout.noValidate=true;
+const PROBLEMS={
+  'Enter your first and last name.':['nombre','name'],
+  'Enter your delivery address.':['direccion','address'],
+  'Confirm that your delivery address is correct.':['confirmar_direccion','addressConfirmed'],
+  'Choose a valid, unambiguous date and time in Madrid.':['hora','time'],
+  'Choose a time later than now (Madrid time).':['hora','time'],
+  'Choose a valid tip amount.':['propina','custom-tip'],
+  'Your order is below the minimum amount.':['minimo','']
+};
+function clearProblems(){
+  checkout.querySelectorAll('.field-error').forEach(node=>node.remove());
+  checkout.querySelectorAll('[aria-invalid]').forEach(node=>{node.removeAttribute('aria-invalid');node.removeAttribute('aria-errormessage');});
+  $('#checkout-status').classList.remove('is-error');
+}
+function showProblems(customer){
+  clearProblems();
+  const errors=validateOrder(cart,MENU,customer,CONFIG.whatsappNumber);
+  if(checkout.elements.time.validity.badInput)errors.push('Choose a valid, unambiguous date and time in Madrid.');
+  const shown=errors.filter(error=>!(PROBLEMS[error]?.[0]==='confirmar_direccion'&&errors.includes('Enter your delivery address.')));
+  if(!shown.length)return false;
+  let first=null;
+  for(const error of shown){
+    const [code,name]=PROBLEMS[error]||['otro',''];
+    document.dispatchEvent(new CustomEvent('spice:order-error',{detail:code}));
+    const field=name&&(checkout.elements[name]||document.getElementById(name));
+    if(!field)continue;
+    const note=el('span','field-error',error);note.id=`error-${code}`;
+    field.setAttribute('aria-invalid','true');field.setAttribute('aria-errormessage',note.id);
+    field.closest('label').append(note);first=first||field;
+  }
+  const status=$('#checkout-status');status.classList.add('is-error');
+  status.textContent=`${translate('One detail left before we can send your order:')} ${shown.map(error=>translate(error)).join(' ')}`;
+  if(first){first.focus({preventScroll:true});first.closest('label').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+  return true;
+}
+checkout.addEventListener('input',event=>{
+  const field=event.target;if(!field.hasAttribute('aria-invalid'))return;
+  field.removeAttribute('aria-invalid');field.removeAttribute('aria-errormessage');field.closest('label')?.querySelector('.field-error')?.remove();
+  if(!checkout.querySelector('[aria-invalid]'))updateCheckoutState();
+});
+// Si el móvil o el navegador de Instagram no abre WhatsApp, el cliente tiene un enlace directo con el mismo pedido.
+function retryLink(url){
+  const link=el('a','order-retry','WhatsApp did not open? Tap here.');
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.dataset.event='pedido_reabrir';return link;
+}
+checkout.addEventListener('submit',event=>{event.preventDefault();const customer=checkoutCustomer();if(showProblems(customer))return;try{const message=orderMessage(cart,MENU,customer,translate);const url=whatsappUrl(CONFIG.whatsappNumber,message);window.open(url,'_blank','noopener,noreferrer');$('#checkout-status').replaceChildren(el('span','','Your prepared message opened in WhatsApp. Review it and tap send. Your bag stays here until you clear it.'),retryLink(url));$('#offers-reminder .order-retry')?.remove();$('#offers-reminder .dialog-top').after(retryLink(url));showOffersReminder();}catch(error){$('#checkout-status').textContent=translate(error.message);}});
 function updateAddressConfirmation(){
   const delivery=checkout.elements.fulfilment.value==='delivery';
   $('#address-confirmation').hidden=!delivery;
@@ -150,10 +201,8 @@ let orderCards=[],cardUrls=[];
 function clearOrderCards(){cardUrls.forEach(url=>URL.revokeObjectURL(url));cardUrls=[];orderCards=[];$('#order-card-preview').replaceChildren();$('#order-card-downloads').replaceChildren();}
 $('#order-card-dialog').addEventListener('close',clearOrderCards);
 $('#preview-order-card').addEventListener('click',async()=>{
-  if(!checkout.reportValidity())return;
   const customer=checkoutCustomer();
-  const errors=validateOrder(cart,MENU,customer,CONFIG.whatsappNumber).map(error=>translate(error));
-  if(errors.length){$('#checkout-status').textContent=errors.join(' ');return;}
+  if(showProblems(customer))return;
   const button=$('#preview-order-card');button.disabled=true;button.textContent=translate('Preparing your card…');
   clearOrderCards();
   try{
